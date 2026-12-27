@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeBSD-X: FreeBSD를 위한 데스크톱</title>
+<meta name="description" content="창 서버, 툴킷, 웹 엔진, 앱을 직접 만든 FreeBSD용 데스크톱. 오픈 소스이며 개발 중입니다.">
+<meta property="og:title" content="FreeBSD-X">
+<meta property="og:description" content="창 서버, 툴킷, 웹 엔진, 앱을 직접 만든 FreeBSD용 데스크톱.">
+<meta property="og:image" content="https://freebsd-x.github.io/ko/pictures/code.png">
+<meta property="og:url" content="https://freebsd-x.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://freebsd-x.github.io/">
+<link rel="alternate" hreflang="ko" href="https://freebsd-x.github.io/ko/">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#071a30;--bar:#171a24;--panel:#23283a;--ink:#f1f4f9;--dim:#b3bdcc;--line:#2c3850;--blue:#0a64e0;--link:#8cc0ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--bar)}
+header .in{display:flex;align-items:center;gap:24px;min-height:56px;flex-wrap:wrap}
+.name{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+.name img{width:26px;height:26px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-.02em;margin:72px 0 16px;max-width:17ch;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font-size:20px;color:var(--dim);max-width:56ch}
+.dim{color:var(--dim)}
+.go{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 44px}
+.go a{padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:16px}
+.go .main{background:var(--blue);color:#fff}
+.go .other{background:var(--panel);color:var(--ink)}
+img.shot{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+section{padding:72px 0 0}
+.pair{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center;margin-top:44px}
+.pair.turn{grid-template-columns:7fr 5fr}
+.pair.turn .say{order:2}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:28px 0 0}
+dl div{border-top:1px solid var(--line);padding:16px 0}
+dt{font-weight:600}
+dd{margin:2px 0 0;color:var(--dim);font-size:16px}
+pre{background:var(--bar);border:1px solid var(--line);border-radius:8px;padding:18px 20px;overflow-x:auto;font:14px/1.6 "Noto Sans Mono",ui-monospace,Menlo,Consolas,monospace;margin:0}
+code{font-family:"Noto Sans Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.k{color:#d58cf0}.s{color:#9bd67d}.t{color:#77c4ee}
+ul{padding-left:20px;margin:0 0 14px;max-width:66ch}
+li{margin:6px 0}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px;color:var(--dim)}
+footer p{max-width:80ch}
+@media (max-width:820px){.pair,.pair.turn,dl{grid-template-columns:1fr}.pair{gap:20px}.pair.turn .say{order:0}h1{margin-top:44px}section{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="name" href="/ko/"><img src="../logo.svg" alt="">FreeBSD-X</a>
+  <nav aria-label="페이지">
+    <a href="#desktop">데스크톱</a>
+    <a href="#parts">구성</a>
+    <a href="#apps">앱 만들기</a>
+    <a href="#today">지금 상태</a>
+    <a href="/" lang="en" hreflang="en">English</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="in">
+  <h1>FreeBSD를 위해 처음부터 만든 데스크톱</h1>
+  <p class="lead">FreeBSD-X는 창 서버와 툴킷, 웹 엔진, 앱까지 직접 만든 그래픽 데스크톱입니다. 오픈 소스이며, 아직 만드는 중입니다.</p>
+  <div class="go">
+    <a class="main" href="https://github.com/freebsd-x?tab=repositories">소스 보기</a>
+    <a class="other" href="#today">지금 상태</a>
+  </div>
+  <img class="shot" src="pictures/code.png" width="1200" height="850" alt="작은 앱의 소스를 연 코드 편집기 '코드'. 왼쪽에 파일, 오른쪽에 색을 입힌 소스가 보입니다.">
+</div>
+
+<section id="desktop"><div class="in">
+  <h2>처음부터 익숙하게</h2>
+  <p class="dim">작업 표시줄과 시작 메뉴가 있고, 창은 화면 가장자리에 맞춰지며, 설정은 앱 하나에 모여 있습니다.</p>
+  <div class="pair">
+    <div class="say">
+      <h3>필요한 앱이 갖춰져 있습니다</h3>
+      <p class="dim">웹 브라우저, 파일, 메일, 캘린더, 메모, 연락처, 음악, 동영상, 사진, PDF, 지도, 날씨, 터미널 등이 있습니다. 모두 같은 툴킷으로 만들어 모양과 사용법이 같습니다.</p>
+    </div>
+    <img class="shot" loading="lazy" src="pictures/start.png" width="620" height="500" alt="시작 메뉴. 검색란과 고정된 앱 열여덟 개가 보입니다.">
+  </div>
+  <div class="pair turn">
+    <div class="say">
+      <h3>설정은 한곳에</h3>
+      <p class="dim">Wi-Fi, Bluetooth, 디스플레이, 소리, 전원, 계정, 그리고 앱마다 무엇을 허용할지까지 여기서 정합니다. 데스크톱은 한국어와 영어로 쓸 수 있습니다.</p>
+    </div>
+    <img class="shot" loading="lazy" src="pictures/settings.png" width="1200" height="850" alt="설정 앱의 모양 페이지. 다크 모드, 강조 색상, 글꼴, 배경화면이 보입니다.">
+  </div>
+  <div class="pair">
+    <div class="say">
+      <h3>그래픽 카드로 그립니다</h3>
+      <p class="dim">창과 글자, 그림을 Vulkan으로 그립니다. 앱에서는 2D 캔버스와 3D 엔진도 쓸 수 있습니다.</p>
+    </div>
+    <img class="shot" loading="lazy" src="pictures/planets.png" width="1200" height="850" alt="태양과 궤도를 도는 행성을 보여 주는 3D 데모 앱.">
+  </div>
+</div></section>
+
+<section id="parts"><div class="in">
+  <h2>구성</h2>
+  <p class="dim">부분마다 저장소가 따로 있습니다.</p>
+  <dl>
+    <div><dt><a href="https://github.com/freebsd-x/xserver">xserver</a></dt><dd>창 서버와 데스크톱 서비스. 다른 프로그램과는 Wayland로 통신합니다.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xshell">xshell</a></dt><dd>작업 표시줄, 시작 메뉴, 알림, 빠른 설정.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xkit">xkit</a></dt><dd>모든 앱을 만드는 데 쓰는 툴킷.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xweb">xweb</a></dt><dd>웹 브라우저의 엔진. HTML, CSS, 레이아웃, JavaScript를 처리합니다.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/x2d">x2d</a>, <a href="https://github.com/freebsd-x/x3d">x3d</a></dt><dd>앱을 위한 2D 캔버스와 3D 엔진.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xdrm">xdrm</a></dt><dd>FreeBSD 커널용 그래픽 드라이버 프레임워크. Intel 드라이버가 들어 있습니다.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xtfs">xtfs</a></dt><dd>USB 메모리를 위한 작은 파일 시스템.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/packaging">packaging</a></dt><dd>FreeBSD 패키지, 설치 프로그램, USB 메모리 이미지.</dd></div>
+  </dl>
+</div></section>
+
+<section id="apps"><div class="in">
+  <h2>앱 만들기</h2>
+  <p class="dim">앱은 지금 상태에서 창이 어떤 모습인지만 적습니다. 상태가 바뀌면 창도 따라 바뀝니다. 아래는 C++로 쓴 카운터의 핵심 부분입니다.</p>
+<pre><code><span class="k">int</span> count_ = 0;
+
+std::shared_ptr&lt;<span class="t">Widget</span>&gt; build() <span class="k">override</span> {
+    <span class="k">return</span> <span class="t">Column</span>{
+        Text(std::to_string(count_), <span class="t">TextRole</span>::Hero),
+        <span class="t">Row</span>{
+            Button(<span class="s">"One less"</span>, [<span class="k">this</span>] { setState([<span class="k">this</span>] { --count_; }); }),
+            Button(<span class="s">"One more"</span>, [<span class="k">this</span>] { setState([<span class="k">this</span>] { ++count_; }); }),
+        }.gap(8),
+    }.padding(24).gap(16);
+}</code></pre>
+  <p style="margin-top:20px"><a href="https://github.com/freebsd-x/xkit/blob/main/docs/GUIDE.md">안내서</a>를 읽거나 <a href="https://github.com/freebsd-x/xkit/tree/main/examples">예제 앱</a>에서 시작해 보세요. 데스크톱의 편집기인 <a href="https://github.com/freebsd-x/Code">코드</a>에서 예제를 열고, 빌드하고, 실행할 수 있습니다. 안내서는 영어로 되어 있습니다.</p>
+</div></section>
+
+<section id="today"><div class="in">
+  <h2>지금 상태</h2>
+  <p>FreeBSD-X는 개발 중이며, 아직 내려받을 수 있는 배포판은 없습니다.</p>
+  <ul>
+    <li>지금까지 실제 컴퓨터 두 대에서 실행해 보았습니다. Intel 그래픽을 쓰는 노트북과 Radeon을 쓰는 iMac입니다. 다른 컴퓨터에서는 문제가 생길 수 있습니다.</li>
+    <li>64비트 PC(amd64)의 FreeBSD 15.1용입니다.</li>
+    <li>설치 프로그램과 USB 메모리 이미지는 만들어 두었습니다. 가상 머신에서 시험했으며, 첫 배포판과 함께 공개합니다.</li>
+  </ul>
+  <p>앞으로 할 일은 <a href="https://github.com/freebsd-x/manifest/blob/main/ROADMAP.md">로드맵</a>에 있습니다. FreeBSD에 익숙하고 지금 소스에서 빌드해 보고 싶다면, 모든 저장소를 받아 오는 <a href="https://github.com/freebsd-x/manifest">manifest</a>와 <a href="https://github.com/freebsd-x/packaging">패키징 설명</a>부터 보세요. 모두 영어로 되어 있습니다.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>우리 코드는 MIT 라이선스, 커널 그래픽 프레임워크는 BSD 2-Clause 라이선스입니다.</p>
+  <p>FreeBSD는 The FreeBSD Foundation의 등록 상표입니다. FreeBSD-X는 독립 프로젝트로, FreeBSD 프로젝트에 속하지 않으며 FreeBSD 프로젝트나 재단의 보증을 받지 않았습니다.</p>
+</div></footer>
+</body>
+</html>
