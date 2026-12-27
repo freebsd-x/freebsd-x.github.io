@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeBSD-X: a desktop for FreeBSD</title>
+<meta name="description" content="A desktop for FreeBSD with its own window server, toolkit, web engine and apps. Open source, in development.">
+<meta property="og:title" content="FreeBSD-X">
+<meta property="og:description" content="A desktop for FreeBSD with its own window server, toolkit, web engine and apps.">
+<meta property="og:image" content="https://freebsd-x.github.io/pictures/code.png">
+<meta property="og:url" content="https://freebsd-x.github.io/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#071a30;--bar:#171a24;--panel:#23283a;--ink:#f1f4f9;--dim:#b3bdcc;--line:#2c3850;--blue:#0a64e0;--link:#8cc0ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--bar)}
+header .in{display:flex;align-items:center;gap:24px;min-height:56px;flex-wrap:wrap}
+.name{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+.name img{width:26px;height:26px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-.02em;margin:72px 0 16px;max-width:17ch;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font-size:20px;color:var(--dim);max-width:56ch}
+.dim{color:var(--dim)}
+.go{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 44px}
+.go a{padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:16px}
+.go .main{background:var(--blue);color:#fff}
+.go .other{background:var(--panel);color:var(--ink)}
+img.shot{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+section{padding:72px 0 0}
+.pair{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center;margin-top:44px}
+.pair.turn{grid-template-columns:7fr 5fr}
+.pair.turn .say{order:2}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:28px 0 0}
+dl div{border-top:1px solid var(--line);padding:16px 0}
+dt{font-weight:600}
+dd{margin:2px 0 0;color:var(--dim);font-size:16px}
+pre{background:var(--bar);border:1px solid var(--line);border-radius:8px;padding:18px 20px;overflow-x:auto;font:14px/1.6 "Noto Sans Mono",ui-monospace,Menlo,Consolas,monospace;margin:0}
+code{font-family:"Noto Sans Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.k{color:#d58cf0}.s{color:#9bd67d}.t{color:#77c4ee}
+ul{padding-left:20px;margin:0 0 14px;max-width:66ch}
+li{margin:6px 0}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px;color:var(--dim)}
+footer p{max-width:80ch}
+@media (max-width:820px){.pair,.pair.turn,dl{grid-template-columns:1fr}.pair{gap:20px}.pair.turn .say{order:0}h1{margin-top:44px}section{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="name" href="/"><img src="logo.svg" alt="">FreeBSD-X</a>
+  <nav aria-label="Page">
+    <a href="#desktop">The desktop</a>
+    <a href="#parts">What it's made of</a>
+    <a href="#apps">Write an app</a>
+    <a href="#today">Where it is today</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="in">
+  <h1>A whole desktop, made for FreeBSD</h1>
+  <p class="lead">FreeBSD-X is a graphical desktop with its own window server, toolkit, web engine and apps. It's open source and still being built.</p>
+  <div class="go">
+    <a class="main" href="https://github.com/freebsd-x?tab=repositories">Read the source</a>
+    <a class="other" href="#today">Where it is today</a>
+  </div>
+  <img class="shot" src="pictures/code.png" width="1200" height="850" alt="Code, the desktop's code editor, with a small app's source open: files at the left, coloured text at the right.">
+</div>
+
+<section id="desktop"><div class="in">
+  <h2>Familiar from the first minute</h2>
+  <p class="dim">A taskbar, a Start menu, windows that snap to the edges, and one Settings app for everything.</p>
+  <div class="pair">
+    <div class="say">
+      <h3>The apps you expect are there</h3>
+      <p class="dim">Web browser, files, mail, calendar, notes, contacts, music, video, pictures, PDF, maps, weather, a terminal and more. They share one toolkit, so they look and work alike.</p>
+    </div>
+    <img class="shot" loading="lazy" src="pictures/start.png" width="620" height="500" alt="The Start menu: a search field and eighteen pinned apps.">
+  </div>
+  <div class="pair turn">
+    <div class="say">
+      <h3>Settings in one place</h3>
+      <p class="dim">Wi-Fi, Bluetooth, displays, sound, power, accounts and what each app is allowed to do. The desktop speaks English and Korean.</p>
+    </div>
+    <img class="shot" loading="lazy" src="pictures/settings.png" width="1200" height="850" alt="The Settings app on its Appearance page: dark mode, accent colour, font and wallpaper.">
+  </div>
+  <div class="pair">
+    <div class="say">
+      <h3>Drawn by the graphics card</h3>
+      <p class="dim">Windows, text and pictures are drawn with Vulkan. Apps have a 2D canvas and a 3D engine to draw with too.</p>
+    </div>
+    <img class="shot" loading="lazy" src="pictures/planets.png" width="1200" height="850" alt="The 3D demo app showing a sun with four planets on their orbits.">
+  </div>
+</div></section>
+
+<section id="parts"><div class="in">
+  <h2>What it's made of</h2>
+  <p class="dim">Each part is a repository of its own.</p>
+  <dl>
+    <div><dt><a href="https://github.com/freebsd-x/xserver">xserver</a></dt><dd>The window server, which speaks Wayland to other programs, and the desktop's services.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xshell">xshell</a></dt><dd>The taskbar, Start menu, notifications and quick settings.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xkit">xkit</a></dt><dd>The toolkit every app is written with.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xweb">xweb</a></dt><dd>The web engine in the Browser: HTML, CSS, layout and JavaScript.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/x2d">x2d</a> and <a href="https://github.com/freebsd-x/x3d">x3d</a></dt><dd>A 2D canvas and a 3D engine for apps.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xdrm">xdrm</a></dt><dd>A graphics driver framework for the FreeBSD kernel, with an Intel driver.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/xtfs">xtfs</a></dt><dd>A small file system for USB sticks.</dd></div>
+    <div><dt><a href="https://github.com/freebsd-x/packaging">packaging</a></dt><dd>The FreeBSD package, the installer and the USB stick image.</dd></div>
+  </dl>
+</div></section>
+
+<section id="apps"><div class="in">
+  <h2>Write an app</h2>
+  <p class="dim">An app says what its window looks like for the state it's in. When the state changes, the window follows. This is the main part of a counter, in C++:</p>
+<pre><code><span class="k">int</span> count_ = 0;
+
+std::shared_ptr&lt;<span class="t">Widget</span>&gt; build() <span class="k">override</span> {
+    <span class="k">return</span> <span class="t">Column</span>{
+        Text(std::to_string(count_), <span class="t">TextRole</span>::Hero),
+        <span class="t">Row</span>{
+            Button(<span class="s">"One less"</span>, [<span class="k">this</span>] { setState([<span class="k">this</span>] { --count_; }); }),
+            Button(<span class="s">"One more"</span>, [<span class="k">this</span>] { setState([<span class="k">this</span>] { ++count_; }); }),
+        }.gap(8),
+    }.padding(24).gap(16);
+}</code></pre>
+  <p style="margin-top:20px"><a href="https://github.com/freebsd-x/xkit/blob/main/docs/GUIDE.md">Read the guide</a>, or start from an <a href="https://github.com/freebsd-x/xkit/tree/main/examples">example app</a>. <a href="https://github.com/freebsd-x/Code">Code</a>, the desktop's own editor, opens the examples and builds and runs them.</p>
+</div></section>
+
+<section id="today"><div class="in">
+  <h2>Where it is today</h2>
+  <p>FreeBSD-X is in development, and there's no release to download yet.</p>
+  <ul>
+    <li>It has run on two real computers so far: a laptop with Intel graphics and an iMac with a Radeon. On others, expect trouble.</li>
+    <li>It's made for FreeBSD 15.1 on 64-bit PCs (amd64).</li>
+    <li>An installer and a USB stick image exist. They've been tested in virtual machines and come with the first release.</li>
+  </ul>
+  <p>What's next is in the <a href="https://github.com/freebsd-x/manifest/blob/main/ROADMAP.md">roadmap</a>. If you know FreeBSD well and want to build it from source now, begin with the <a href="https://github.com/freebsd-x/manifest">manifest</a>, which fetches every repository, and the <a href="https://github.com/freebsd-x/packaging">packaging notes</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>Our code is under the MIT licence, and the kernel graphics framework under BSD 2-Clause.</p>
+  <p>FreeBSD is a registered trademark of The FreeBSD Foundation. FreeBSD-X is an independent project. It isn't part of the FreeBSD Project, and neither the Project nor the Foundation endorses it.</p>
+</div></footer>
+</body>
+</html>
